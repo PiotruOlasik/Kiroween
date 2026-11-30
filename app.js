@@ -5,7 +5,7 @@ const proj = d3.geoOrthographic().scale(R).translate([300, 300]).rotate([-10, -2
 const path = d3.geoPath(proj), grat = d3.geoGraticule10(), sphere = { type: "Sphere" };
 let spin = !matchMedia("(prefers-reduced-motion:reduce)").matches;
 let land, mk;
-
+setInterval(darkness,20000);
 Promise.all([d3.json("data/countries.json"), d3.json("data/borders.geojson")])
     .then(([countries, borders]) => init(countries, borders))
     .catch(() => { info.innerHTML = '<p class="hint">Could not load the data files. Open the page through a local server (see README).</p>'; });
@@ -57,3 +57,67 @@ function show(d) {
     const ip = d3.interpolate(proj.rotate(), [-d.lon, -d.lat * 0.8]);
     d3.transition().duration(900).ease(d3.easeCubicInOut).tween("r", () => t => { proj.rotate(ip(t)); draw(); });
 }
+const setLightPosition = (x, y) => {
+      document.documentElement.style.setProperty('--x', `${x}px`);
+      document.documentElement.style.setProperty('--y', `${y}px`);
+    };
+
+    window.addEventListener('mousemove', (e) => {
+      setLightPosition(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        setLightPosition(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    });
+function spiderfall(){
+    let spider1= document.getElementById("spider1");
+    let spider2= document.getElementById("spider2");
+    let spider3= document.getElementById("spider3");
+    spider1.classList.toggle('slidedown');
+    spider2.classList.toggle('slidedown');
+    spider3.classList.toggle('slidedown');
+}
+function batfly(){
+    let bat1 = document.getElementById("bat1");
+    let bat2 = document.getElementById("bat2");
+    let bat3 = document.getElementById("bat3");
+    bat1.classList.toggle('leftright');
+    bat2.classList.toggle('leftright');
+    bat3.classList.toggle('leftright');
+}
+function darkness(){
+    let main = document.getElementById("mainbox");
+    main.classList.toggle("dark-overlay")
+}
+const eyes = document.querySelectorAll('.eyesocket');
+
+    const moveEyes = (clientX, clientY) => {
+      eyes.forEach((eye) => {
+        const rect = eye.getBoundingClientRect();
+        const eyeCenterX = rect.left + rect.width / 2;
+        const eyeCenterY = rect.top + rect.height / 2;
+
+        const dx = clientX - eyeCenterX;
+        const dy = clientY - eyeCenterY;
+        const angle = Math.atan2(dy, dx);
+        
+        const distance = Math.min(11, Math.hypot(dx, dy) / 15);
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+
+        eye.style.setProperty('--eyeball-x', `${x}px`);
+        eye.style.setProperty('--eyeball-y', `${y}px`);
+      });
+    };
+
+    window.addEventListener('mousemove', (e) => {
+      moveEyes(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        moveEyes(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
