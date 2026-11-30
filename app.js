@@ -5,7 +5,8 @@ const proj = d3.geoOrthographic().scale(R).translate([300, 300]).rotate([-10, -2
 const path = d3.geoPath(proj), grat = d3.geoGraticule10(), sphere = { type: "Sphere" };
 let spin = !matchMedia("(prefers-reduced-motion:reduce)").matches;
 let land, mk;
-setInterval(darkness,20000);
+let prevanim=-1;
+setInterval(randomanimation,20000);
 Promise.all([d3.json("data/countries.json"), d3.json("data/borders.geojson")])
     .then(([countries, borders]) => init(countries, borders))
     .catch(() => { info.innerHTML = '<p class="hint">Could not load the data files. Open the page through a local server (see README).</p>'; });
@@ -71,6 +72,31 @@ const setLightPosition = (x, y) => {
         setLightPosition(e.touches[0].clientX, e.touches[0].clientY);
       }
     });
+function randomanimation(){
+    let num = Math.floor(Math.random()*10);
+    if (prevanim==0){
+        spiderfall();
+        prevanim=-1;
+    }else if(prevanim==1){
+        batfly();
+        prevanim=-1;
+    }else if(prevanim==2){
+        darkness();
+        prevanim=-1;
+    }
+    if (prevanim==-1){
+        if (num<3){
+            spiderfall();
+            prevanim=0;
+        }else if (num<6){
+            batfly();
+            prevanim=1;
+        }else{
+            darkness();
+            prevanim=2;
+        }
+    }
+}
 function spiderfall(){
     let spider1= document.getElementById("spider1");
     let spider2= document.getElementById("spider2");
@@ -102,7 +128,7 @@ const eyes = document.querySelectorAll('.eyesocket');
         const dx = clientX - eyeCenterX;
         const dy = clientY - eyeCenterY;
         const angle = Math.atan2(dy, dx);
-        
+
         const distance = Math.min(11, Math.hypot(dx, dy) / 15);
         const x = Math.cos(angle) * distance;
         const y = Math.sin(angle) * distance;
