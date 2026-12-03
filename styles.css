@@ -300,6 +300,7 @@ aside p{
     width: 200%;
     opacity: 0.5;
     height: 50%;
+    z-index: 100;
     background-image: url("/images/fog.png");
     background-repeat: repeat;
     animation-name: fogmove;
@@ -333,7 +334,7 @@ aside p{
     background-image: url("/images/Eyeball.svg");
     height: 14px;
     width: 14px;
-    z-index: 100;
+    z-index: 99;
     background-position: center;
     background-size: cover;
     transform: translate(
@@ -341,6 +342,7 @@ aside p{
         calc(-50% + var(--eyeball-y, 0px))
     );
 }
+
 @keyframes slidedown{
     0%{
         top:-1000px;

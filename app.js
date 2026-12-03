@@ -6,7 +6,7 @@ const path = d3.geoPath(proj), grat = d3.geoGraticule10(), sphere = { type: "Sph
 let spin = !matchMedia("(prefers-reduced-motion:reduce)").matches;
 let land, mk;
 let prevanim=-1;
-setInterval(batfly,20000);
+setInterval(randomanimation,20000);
 Promise.all([d3.json("data/countries.json"), d3.json("data/borders.geojson")])
     .then(([countries, borders]) => init(countries, borders))
     .catch(() => { info.innerHTML = '<p class="hint">Could not load the data files. Open the page through a local server (see README).</p>'; });
@@ -31,7 +31,10 @@ function init(countries, borders) {
     d3.timer(() => { if (spin) { const r = proj.rotate(); proj.rotate([r[0] + .15, r[1]]); draw(); } });
     draw();
 }
-
+const audio = new Audio("/sounds/freesound_community-spooky-ambience-49850.mp3");
+audio.volume = 0.2;
+audio.loop=true;
+audio.play()
 function draw() {
     svg.select(".sph").attr("d", path(sphere));
     svg.select(".grat").attr("d", path(grat));
@@ -73,7 +76,7 @@ const setLightPosition = (x, y) => {
       }
     });
 function randomanimation(){
-    let num = Math.floor(Math.random()*10);
+    let num = Math.floor(Math.random()*100);
     if (prevanim==0){
         spiderfall();
         prevanim=-1;
@@ -85,15 +88,18 @@ function randomanimation(){
         prevanim=-1;
     }
     if (prevanim==-1){
-        if (num<3){
+        if (num<25){
             spiderfall();
             prevanim=0;
-        }else if (num<6){
+        }else if (num<50){
             batfly();
             prevanim=1;
-        }else{
+        }else if (num<75){
             darkness();
             prevanim=2;
+        }else{
+            playRandomSound()
+            prevanim=-1;
         }
     }
 }
@@ -147,3 +153,17 @@ const eyes = document.querySelectorAll('.eyesocket');
         moveEyes(e.touches[0].clientX, e.touches[0].clientY);
       }
     }, { passive: true });
+const soundFiles = [
+      '/sounds/dragon-studio-creepy-wind-410541.mp3',
+      '/sounds/dragon-studio-scary-sound-effect-359877.mp3',
+      '/sounds/dragon-studio-spooky-scary-sound-410563.mp3'
+];
+function playRandomSound() {
+      const randomFile = soundFiles[Math.floor(Math.random() * soundFiles.length)];
+      const audio = new Audio(randomFile);
+      audio.volume = 0.4;
+      audio.play().catch((err) => {
+        console.warn('Error during playing sound', err);
+      });
+      scheduleNextSound();
+    }
