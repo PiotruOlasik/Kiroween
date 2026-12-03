@@ -6,7 +6,7 @@ const path = d3.geoPath(proj), grat = d3.geoGraticule10(), sphere = { type: "Sph
 let spin = !matchMedia("(prefers-reduced-motion:reduce)").matches;
 let land, mk;
 let prevanim=-1;
-setInterval(randomanimation,20000);
+setInterval(batfly,20000);
 Promise.all([d3.json("data/countries.json"), d3.json("data/borders.geojson")])
     .then(([countries, borders]) => init(countries, borders))
     .catch(() => { info.innerHTML = '<p class="hint">Could not load the data files. Open the page through a local server (see README).</p>'; });

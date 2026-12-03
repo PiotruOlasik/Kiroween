@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130" width="130" height="130">
+  <defs>
+    <!-- Sclera (whites of eye — bloodshot red/cream) -->
+    <radialGradient id="scleraGrad" cx="42%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#ffe8d6"/>
+      <stop offset="40%" stop-color="#e8b090"/>
+      <stop offset="75%" stop-color="#c03030"/>
+      <stop offset="100%" stop-color="#7a0010"/>
+    </radialGradient>
+
+    <!-- Iris gradient — deep amber/gold -->
+    <radialGradient id="irisGrad" cx="40%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#d4780a"/>
+      <stop offset="30%" stop-color="#a84a00"/>
+      <stop offset="65%" stop-color="#6b1f00"/>
+      <stop offset="100%" stop-color="#2a0800"/>
+    </radialGradient>
+
+    <!-- Iris pattern overlay -->
+    <radialGradient id="irisPattern" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff9f30" stop-opacity="0"/>
+      <stop offset="60%" stop-color="#c05000" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#400000" stop-opacity="0.6"/>
+    </radialGradient>
+
+    <!-- Pupil -->
+    <radialGradient id="pupilGrad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#1a0808"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+
+    <!-- Specular highlight -->
+    <radialGradient id="specular" cx="30%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="eyeGlow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Outer glow ring (eerie green) -->
+  <circle cx="65" cy="65" r="62" fill="none" stroke="#40ff80" stroke-width="3" opacity="0.12" filter="url(#softGlow)"/>
+
+  <!-- Sclera -->
+  <circle cx="65" cy="65" r="61" fill="url(#scleraGrad)"/>
+
+  <!-- Blood vessels — upper left -->
+  <path d="M 20,42 Q 32,50 42,58 Q 48,62 54,65" fill="none" stroke="#cc1111" stroke-width="1.4" opacity="0.7"/>
+  <path d="M 24,38 Q 34,46 40,55" fill="none" stroke="#cc1111" stroke-width="0.9" opacity="0.5"/>
+  <path d="M 30,35 Q 38,44 44,52 Q 48,57 50,62" fill="none" stroke="#dd2222" stroke-width="0.7" opacity="0.45"/>
+
+  <!-- Blood vessels — upper right -->
+  <path d="M 110,42 Q 98,50 88,58 Q 82,62 76,65" fill="none" stroke="#cc1111" stroke-width="1.4" opacity="0.7"/>
+  <path d="M 106,38 Q 96,46 90,55" fill="none" stroke="#cc1111" stroke-width="0.9" opacity="0.5"/>
+
+  <!-- Blood vessels — lower -->
+  <path d="M 28,88 Q 40,78 52,72 Q 58,69 62,67" fill="none" stroke="#cc1111" stroke-width="1.1" opacity="0.55"/>
+  <path d="M 102,88 Q 90,78 78,72 Q 72,69 68,67" fill="none" stroke="#cc1111" stroke-width="1.1" opacity="0.55"/>
+
+  <!-- Iris base -->
+  <circle cx="65" cy="65" r="34" fill="url(#irisGrad)" filter="url(#eyeGlow)"/>
+
+  <!-- Iris fiber texture (subtle radial lines) -->
+  <circle cx="65" cy="65" r="34" fill="url(#irisPattern)"/>
+
+  <!-- Iris fiber lines -->
+  <g opacity="0.25" stroke="#ff8800" stroke-width="0.6" fill="none">
+    <line x1="65" y1="31" x2="65" y2="99"/>
+    <line x1="31" y1="65" x2="99" y2="65"/>
+    <line x1="41" y1="41" x2="89" y2="89"/>
+    <line x1="89" y1="41" x2="41" y2="89"/>
+    <line x1="35" y1="53" x2="95" y2="77"/>
+    <line x1="35" y1="77" x2="95" y2="53"/>
+    <line x1="53" y1="31" x2="77" y2="99"/>
+    <line x1="77" y1="31" x2="53" y2="99"/>
+  </g>
+
+  <!-- Iris limbal ring -->
+  <circle cx="65" cy="65" r="34" fill="none" stroke="#1a0500" stroke-width="3.5" opacity="0.8"/>
+
+  <!-- Pupil -->
+  <circle cx="65" cy="65" r="18" fill="url(#pupilGrad)"/>
+
+  <!-- Pupil rim -->
+  <circle cx="65" cy="65" r="18" fill="none" stroke="#0a0000" stroke-width="1.5"/>
+
+  <!-- Primary specular highlight -->
+  <ellipse cx="56" cy="54" rx="7" ry="5" fill="url(#specular)" opacity="0.9" transform="rotate(-20 56 54)"/>
+
+  <!-- Secondary smaller highlight -->
+  <circle cx="72" cy="72" r="2.5" fill="white" opacity="0.4"/>
+
+  <!-- Outer edge shadow -->
+  <circle cx="65" cy="65" r="61" fill="none" stroke="#3d0000" stroke-width="4" opacity="0.6"/>
+</svg>
