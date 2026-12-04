@@ -32,8 +32,6 @@ h1{
     font-size:clamp(34px, 6vw, 58px);
     margin:0;
     letter-spacing:.01em;
-    color:var(--flame);
-    text-shadow:0 0 28px rgba(244, 176, 74, .35);
     color: #ff6b00;
     text-shadow: 0 0 12px rgba(255, 107, 0, 0.8), 0 0 28px rgba(255, 40, 0, 0.6);
     animation: neonFlicker 4s infinite;
@@ -63,18 +61,50 @@ main{
     gap:28px;
     align-items:start;
 }
-.dark-overlay {
+/* Darkness: the overlay is always there but invisible; adding .dark-overlay
+   fades it in, removing the class fades it out (DARK_FADE_MS in app.js). */
+#mainbox {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 9998;
   background: radial-gradient(
-    circle 140px at var(--x, 50vw) var(--y, 50vh),
+    circle 190px at var(--x, 50vw) var(--y, 50vh),
     transparent 0%,
     rgba(10, 10, 15, 0.94) 100%
   );
+  opacity: 0;
+  transition: opacity 3s ease-in-out;
+}
+#mainbox.dark-overlay {
+  opacity: 1;
+}
+/* Crawling spiders: moved by app.js, kept out of the UI.
+   The image's head points up; app.js rotates it to face the direction of travel. */
+#crawlers{
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 50;
+}
+.crawler{
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    background: url("images/crawler-spider.svg") center / contain no-repeat;
+    will-change: transform;
+}
+.globe-wrap{
+    position:relative
 }
 #globe{
+    display:block;
     width:100%;
     height:auto;
     cursor:grab;
@@ -222,25 +252,31 @@ aside p{
     display: block;
     position: fixed;
     visibility: hidden;
-    top:-100px;
+    top:-700px;
     left: 0%;
+    --drop: 45vh;
     animation-delay: 500ms;
 }
 #spider2{
     display: block;
     position: fixed;
     visibility: hidden;
-    top:-150px;
+    top:-700px;
     left: 30%;
+    --drop: 65vh;
     animation-delay: 300ms;
 }
 #spider3{
     display: block;
     position: fixed;
     visibility: hidden;
-    top:-140px;
+    top:-700px;
     left: 60%;
+    --drop: 55vh;
     animation-delay: 1000ms;
+}
+#spider1, #spider2, #spider3, #bat1, #bat2, #bat3{
+    pointer-events: none;
 }
 .web{
     position: absolute;
@@ -253,14 +289,7 @@ aside p{
 .slidedown{
     animation-name: slidedown;
     animation-duration: 10s;
-}
-.dark-overlay {
-  inset: 0;
-  background: radial-gradient(
-    circle 190px at var(--x, 50vw) var(--y, 50vh),
-    transparent 0%,
-    rgba(10, 10, 15, 0.94) 100%
-  );
+    animation-timing-function: ease-in-out;
 }
 #bat1{
     position: fixed;
@@ -293,47 +322,56 @@ aside p{
     animation-name: leftright;
     animation-duration: 10s;
 }
+/* Fog drifts slowly and endlessly (fogdrift: one 1920px image width per 120 s,
+   seamless because the image repeats horizontally) and rolls in and out
+   (fogfade: 60 s cycle - fades in over 9 s, stays ~33 s, fades out over 9 s,
+   then ~9 s without fog). Change the two durations to tune it. */
 .fog{
     position: fixed;
-    left: -50%;
-    bottom: 0%;
-    width: 200%;
-    opacity: 0.5;
+    left: 0;
+    bottom: 0;
+    width: 100%;
     height: 50%;
+    opacity: 0.5;
     z-index: 100;
-    background-image: url("/images/fog.png");
-    background-repeat: repeat;
-    animation-name: fogmove;
-    animation-duration: 20s;
-    animation-iteration-count: infinite;
+    pointer-events: none;
+    background-image: url("images/fog.png");
+    background-repeat: repeat-x;
+    animation: fogdrift 120s linear infinite, fogfade 60s ease-in-out infinite;
 }
 .eyesocket{
     position: absolute;
-    width: 150px;
-    height: 65px;
-    background-image: url("/images/Eyesocket.svg");
+    width: 25%;
+    aspect-ratio: 150 / 65;
+    background-image: url("images/Eyesocket.svg");
+    pointer-events: none;
     background-position: center;
     background-size: cover;
 }
+/* Eyes sit in the empty corners of the globe's square and scale with it */
 .eye1{
-    left: 80%;
-    top: 10%;
+    top: 0;
+    right: 0;
 }
 .eye2{
-    left: 0%;
-    top: 10%;
+    top: 0;
+    left: 0;
 }
 .eye3{
-    right: 40%;
-    bottom: 10%;
+    bottom: 0;
+    right: 0;
+}
+.eye4{
+    bottom: 0;
+    left: 0;
 }
 .eyeball{
     position: absolute;
     left: 50%;
     top: 50%;
-    background-image: url("/images/Eyeball.svg");
-    height: 14px;
-    width: 14px;
+    background-image: url("images/Eyeball.svg");
+    width: 9.33%;
+    height: 21.5%;
     z-index: 99;
     background-position: center;
     background-size: cover;
@@ -343,19 +381,30 @@ aside p{
     );
 }
 
+/* Spider drops on its web until its bottom edge reaches --drop,
+   bobs, then climbs back up out of sight. The image is 640px tall. */
 @keyframes slidedown{
     0%{
-        top:-1000px;
+        top:-700px;
         visibility: visible;
     }
-    1%{
-        top:-999px;
+    35%{
+        top:calc(var(--drop) - 640px);
+    }
+    45%{
+        top:calc(var(--drop) - 690px);
+    }
+    55%{
+        top:calc(var(--drop) - 640px);
+    }
+    65%{
+        top:calc(var(--drop) - 640px);
     }
     99%{
-        top:104%;
+        top:-699px;
     }
     100%{
-        top:105%;
+        top:-700px;
         visibility: hidden;
     }
 }
@@ -395,11 +444,24 @@ aside p{
         visibility: hidden;
     }
 }
-@keyframes fogmove {
+@keyframes fogdrift {
     from{
-        left: -50%;
+        background-position: 0 0;
     }
     to{
-        left: 150%;
+        background-position: 1920px 0;
     }
+}
+@keyframes fogfade {
+    0%{ opacity: 0; }
+    15%{ opacity: 0.5; }
+    70%{ opacity: 0.5; }
+    85%{ opacity: 0; }
+    100%{ opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce){
+    h1{animation:none}
+    .fog{animation:none}
+    .slidedown, .leftright{animation:none}
+    #crawlers{display:none}
 }

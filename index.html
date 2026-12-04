@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tytuł</title>
+<title>Candlelit Earth – Celebrations of the Dead Around the World</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
@@ -12,30 +12,34 @@
 </head>
 <body>
 <header>
-    <h1>Tytuł</h1>
-    <p>Traditions in different countries.</p>
+    <h1>Candlelit Earth</h1>
+    <p>How people around the world remember and celebrate the dead.</p>
 </header>
 <div id="mainbox"></div>
+<div id="crawlers" aria-hidden="true"></div>
 <main>
+    <div class="globe-wrap">
         <svg id="globe" viewBox="0 0 600 600" role="img" aria-label="Interactive map with candles marking countries">
             <defs><radialGradient id="sea" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#2a1f45"/><stop offset="1" stop-color="#0b0712"/></radialGradient></defs>
         <path class="sph"/><path class="grat"/><g id="land"></g><g id="mks"></g>
-    </svg>
+        </svg>
+        <div class="eyesocket eye1" aria-hidden="true"><div class="eyeball"></div></div>
+        <div class="eyesocket eye2" aria-hidden="true"><div class="eyeball"></div></div>
+        <div class="eyesocket eye3" aria-hidden="true"><div class="eyeball"></div></div>
+        <div class="eyesocket eye4" aria-hidden="true"><div class="eyeball"></div></div>
+    </div>
     <aside aria-live="polite">
         <div id="info"><p class="hint">Drag the globe to spin it. Click a candle or pick a country from the list.</p></div>
         <div class="chips" id="chips"></div>
     </aside>
-    <div id="spider1"> <div class="web"></div> <img  src="/images/Spider.png"/></div>
-    <div id="spider2"> <div class="web"></div><img  src="/images/Spider.png"/></div>
-    <div id="spider3"> <div class="web"></div><img src="/images/Spider.png"/></div>
-    <img id="bat1" src="/images/bat.svg"/>
-    <img id="bat2" src="/images/bat.svg"/>
-    <img id="bat3" src="/images/bat.svg"/>
-    <p class="note">Desrpitions rae shot summaries and should be checked with sources.</p>
-    <div class="fog"></div>
-    <div class="eyesocket eye1"><div class="eyeball"></div></div>
-    <div class="eyesocket eye2"><div class="eyeball"></div></div>
-    <div class="eyesocket eye3"><div class="eyeball"></div></div>
+    <div id="spider1" aria-hidden="true"> <div class="web"></div> <img src="images/Spider.png" alt=""></div>
+    <div id="spider2" aria-hidden="true"> <div class="web"></div><img src="images/Spider.png" alt=""></div>
+    <div id="spider3" aria-hidden="true"> <div class="web"></div><img src="images/Spider.png" alt=""></div>
+    <img id="bat1" src="images/bat.svg" alt="" aria-hidden="true">
+    <img id="bat2" src="images/bat.svg" alt="" aria-hidden="true">
+    <img id="bat3" src="images/bat.svg" alt="" aria-hidden="true">
+    <p class="note">Descriptions are short summaries and should be checked against other sources.</p>
+    <div class="fog" aria-hidden="true"></div>
 </main>    
 <script src="app.js"></script>
 </body>

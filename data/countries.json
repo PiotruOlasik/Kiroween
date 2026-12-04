@@ -5,7 +5,7 @@
         "lon": -102.5,
         "lat": 23.6,
         "when": "November 1-2",
-        "festival": "Dia de Muertos",
+        "festival": "Día de Muertos",
         "text": "Families build altars with photos of the dead, orange marigolds, candles and dishes their loved one enjoyed."
     },
     {
@@ -15,15 +15,204 @@
         "lat": 52,
         "when": "November 1",
         "festival": "All Saints Day",
-        "text": "People tidy graves and light candles. After dark, cementeries glow with thousands of flames."
+        "text": "People tidy graves and light candles. After dark, cemeteries glow with thousands of flames."
     },
-    {            
+    {
         "id": "USA",
         "name": "United States",
         "lon": -98.6,
         "lat": 39.8,
         "when": "October 31",
         "festival": "Halloween",
-        "text": "Costumes, carved pumpkins and going door to door for candy"
+        "text": "Costumes, carved pumpkins and going door to door for candy."
+    },
+    {
+        "id": "CHN",
+        "name": "China",
+        "lon": 104.2,
+        "lat": 35.9,
+        "when": "April 4-5",
+        "festival": "Qingming Festival",
+        "text": "Families sweep tombs, burn incense and paper offerings, and leave food for ancestors while spring blossoms."
+    },
+    {
+        "id": "JPN",
+        "name": "Japan",
+        "lon": 138.3,
+        "lat": 36.2,
+        "when": "August 13-15",
+        "festival": "Obon",
+        "text": "Lanterns guide ancestral spirits home. Families clean graves, make offerings and perform bon dances, then float lanterns to send spirits back."
+    },
+    {
+        "id": "EGY",
+        "name": "Egypt",
+        "lon": 30.8,
+        "lat": 26.8,
+        "when": "Variable",
+        "festival": "Sham el-Nessim",
+        "text": "Ancient tradition of visiting family tombs with food and flowers, celebrating life and remembering the dead since pharaonic times."
+    },
+    {
+        "id": "IND",
+        "name": "India",
+        "lon": 78.9,
+        "lat": 20.6,
+        "when": "September-October",
+        "festival": "Pitru Paksha",
+        "text": "Hindus honor ancestors with offerings of food, water and prayers during this 16-day period of remembrance."
+    },
+    {
+        "id": "PHL",
+        "name": "Philippines",
+        "lon": 121.0,
+        "lat": 15.5,
+        "when": "November 1-2",
+        "festival": "Undas",
+        "text": "Families gather at cemeteries for overnight vigils with candles, flowers, food and music to celebrate deceased loved ones."
+    },
+    {
+        "id": "GTM",
+        "name": "Guatemala",
+        "lon": -90.2,
+        "lat": 15.8,
+        "when": "November 1",
+        "festival": "Day of the Dead",
+        "text": "Giant colorful kites are flown in cemeteries to communicate with the dead and honor ancestors."
+    },
+    {
+        "id": "MDG",
+        "name": "Madagascar",
+        "lon": 46.9,
+        "lat": -18.8,
+        "when": "Every 5-7 years",
+        "festival": "Famadihana",
+        "text": "Bodies are exhumed, rewrapped in fresh silk shrouds, and danced with in a joyful celebration of ancestors."
+    },
+    {
+        "id": "IRL",
+        "name": "Ireland",
+        "lon": -8.2,
+        "lat": 53.4,
+        "when": "October 31-November 1",
+        "festival": "Samhain",
+        "text": "Ancient Celtic festival marking when the veil between worlds is thinnest. Bonfires and offerings honor the dead."
+    },
+    {
+        "id": "KOR",
+        "name": "South Korea",
+        "lon": 127.8,
+        "lat": 36.6,
+        "when": "August-September",
+        "festival": "Chuseok",
+        "text": "Families visit ancestral graves, perform charye rituals, and share traditional foods to honor their ancestors."
+    },
+    {
+        "id": "VNM",
+        "name": "Vietnam",
+        "lon": 108.3,
+        "lat": 14.1,
+        "when": "15th day of 7th lunar month",
+        "festival": "Tết Trung Nguyên",
+        "text": "Wandering souls festival where offerings of food, incense and votive papers are made to forgotten spirits."
+    },
+    {
+        "id": "BOL",
+        "name": "Bolivia",
+        "lon": -63.6,
+        "lat": -16.3,
+        "when": "November 1-2",
+        "festival": "Día de los Ñatitas",
+        "text": "Skulls of ancestors are decorated with flowers, given offerings of coca leaves, and paraded through streets for blessings."
+    },
+    {
+        "id": "ROU",
+        "name": "Romania",
+        "lon": 24.9,
+        "lat": 46.0,
+        "when": "Variable",
+        "festival": "Moșii",
+        "text": "Special feasts held in memory of the dead, with an empty seat and plate set at the table for the departed souls."
+    },
+    {
+        "id": "GHA",
+        "name": "Ghana",
+        "lon": -1.0,
+        "lat": 7.9,
+        "when": "Variable",
+        "festival": "Celebration of Ancestors",
+        "text": "Elaborate funerals celebrate life, and ancestors are regularly honored with libations, offerings and ceremonial remembrance."
+    },
+    {
+        "id": "PER",
+        "name": "Peru",
+        "lon": -75.0,
+        "lat": -9.2,
+        "when": "November 1-2",
+        "festival": "Día de Todos los Santos",
+        "text": "Families prepare tantawawa bread and visit cemeteries with favorite foods and drinks of the deceased."
+    },
+    {
+        "id": "ITA",
+        "name": "Italy",
+        "lon": 12.6,
+        "lat": 41.9,
+        "when": "November 2",
+        "festival": "Giorno dei Morti",
+        "text": "Families leave out fava beans, traditional sweets, and wine for returning spirits while visiting decorated graves."
+    },
+    {
+        "id": "BRA",
+        "name": "Brazil",
+        "lon": -47.9,
+        "lat": -15.8,
+        "when": "November 2",
+        "festival": "Finados",
+        "text": "Families visit cemeteries to clean graves, light candles and place flowers to honor the departed."
+    },
+    {
+        "id": "THA",
+        "name": "Thailand",
+        "lon": 100.5,
+        "lat": 13.7,
+        "when": "June-July",
+        "festival": "Phi Ta Khon",
+        "text": "Ghost festival with colorful masks and costumes where spirits are honored through dance, music and merit-making."
+    },
+    {
+        "id": "IDN",
+        "name": "Indonesia",
+        "lon": 113.9,
+        "lat": -0.8,
+        "when": "Variable",
+        "festival": "Nyepi",
+        "text": "Day of silence when spirits walk the earth. Communities stay quiet and dark to fool evil spirits into thinking the island is empty."
+    },
+    {
+        "id": "ESP",
+        "name": "Spain",
+        "lon": -3.7,
+        "lat": 40.4,
+        "when": "November 1",
+        "festival": "Todos los Santos",
+        "text": "Families gather at cemeteries with flowers and candles. Traditional sweets like huesos de santo honor the departed."
+    },
+    {
+        "id": "NGA",
+        "name": "Nigeria",
+        "lon": 8.7,
+        "lat": 9.1,
+        "when": "Variable",
+        "festival": "Egungun Festival",
+        "text": "Masked dancers embody ancestral spirits, connecting the living with the dead through elaborate costumes and ceremonies."
+    },
+    {
+        "id": "HTI",
+        "name": "Haiti",
+        "lon": -72.3,
+        "lat": 18.9,
+        "when": "November 1-2",
+        "festival": "Fèt Gede",
+        "text": "Vodou celebration honoring spirits of the dead with rum, cigars, and dancing at cemeteries led by Baron Samedi."
     }
 ]
